@@ -129,8 +129,11 @@ class Guzzle8RetryTest extends \PHPUnit\Framework\TestCase
         fclose($server);
 
         $calls = [];
+        $handler = \method_exists(GuzzleHttp\Utils::class, 'chooseHandler')
+            ? GuzzleHttp\Utils::chooseHandler()
+            : GuzzleHttp\choose_handler();
         $client = self::newClient(
-            self::recordHandler(GuzzleHttp\Utils::chooseHandler(), $calls),
+            self::recordHandler($handler, $calls),
             'http://' . $address
         );
         try {

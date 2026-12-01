@@ -8,3 +8,8 @@ coverage.xml
 phpunit.xml.bak
 report/
 *.phar
+
+.idea
+
+sample/demo*
+sample/cmd.log
