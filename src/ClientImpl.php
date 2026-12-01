@@ -30,6 +30,13 @@ final class ClientImpl
         'endpoint_provider' => null,
     ];
 
+    /**
+     * @var array{
+     *     handler: callable|null,
+     *     user_agent: string|null,
+     *     init_error: \Throwable|null
+     * }
+     */
     private $innerOptions = [
         'handler' => null,
         'user_agent' => null,
@@ -406,7 +413,11 @@ final class ClientImpl
         $config = \array_merge([], $this->requestOptions);
 
         // stack
-        $handler = $this->innerOptions['handler'] ?: GuzzleHttp\Utils::chooseHandler();
+        $handler = $this->innerOptions['handler'] ?: (
+        \method_exists(GuzzleHttp\Utils::class, 'chooseHandler')
+            ? GuzzleHttp\Utils::chooseHandler()
+            : GuzzleHttp\choose_handler()
+        );
         $stack = new GuzzleHttp\HandlerStack($handler);
 
         // retryer
