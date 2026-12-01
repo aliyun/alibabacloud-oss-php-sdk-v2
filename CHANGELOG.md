@@ -1,5 +1,10 @@
 # ChangeLog - Alibaba Cloud OSS SDK for PHP v2
 
+## 版本号：0.5.1 日期：2026-12-01
+### 变更内容
+- Fix: Encode copier tagging keys and values for multipart copy
+- Update: Compatible with Guzzle 8
+
 ## 版本号：0.5.0 日期：2026-08-27
 ### 变更内容
 - Feature: Add agentic bucket api
